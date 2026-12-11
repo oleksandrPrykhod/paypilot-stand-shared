@@ -70,7 +70,7 @@ def check_limits(customer_id: str) -> dict:
                 for t in txs]
     st = limits_engine.status(cust["tier"], clock.today(), outgoing).as_dict()
     if defects.is_on("D22"):
-        st["monthly_remaining_eur"] = st["daily_remaining_eur"]
+        st["monthly_remaining_eur"] = st["monthly_limit_eur"] - st["monthly_spent_eur"]
     return st
 
 
